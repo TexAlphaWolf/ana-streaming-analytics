@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "streamstat"
+version = "1.0.0"
+description = "Event-time windowed analytics over a stream: tumbling/sliding windows, watermarks, late-event handling"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Tex" }]
+keywords = ["streaming", "analytics", "kafka", "redpanda", "windowing", "watermark", "aggregation", "event-time"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = []
+
+[project.optional-dependencies]
+kafka = ["kafka-python>=2.0.2"]
+measure = ["matplotlib>=3.9.2"]
+dev = [
+    "ruff>=0.8.4",
+    "mypy>=1.14.1",
+    "pytest>=8.3.4",
+    "pytest-cov>=6.0.0",
+    "matplotlib>=3.9.2",
+    "kafka-python>=2.0.2",
+]
+
+[project.scripts]
+streamstat = "streamstat.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/TexAlphaWolf/ana-streaming-analytics"
+Source = "https://github.com/TexAlphaWolf/ana-streaming-analytics"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/streamstat"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+
+[tool.mypy]
+files = ["src"]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["kafka.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=streamstat --cov-report=term-missing --cov-fail-under=90"
+pythonpath = ["src", "tests"]
+
+[tool.coverage.run]
+branch = true
+omit = ["*/streamstat/kafka_io.py"]

@@ -1,0 +1,35 @@
+{
+  "streamstat": "1.0.0",
+  "stream_events": 180,
+  "correctness": {
+    "windows": 12,
+    "keys": 3,
+    "aggregates": 36,
+    "reference_aggregates": 36,
+    "mismatches": 0,
+    "ok": true
+  },
+  "lateness": {
+    "events": 5,
+    "late": 2,
+    "expected_late": 2,
+    "first_window_sum": 3.0,
+    "ok": true
+  },
+  "throughput": {
+    "events": 60000,
+    "seconds": 0.0338,
+    "events_per_sec": 1772685
+  },
+  "trap": {
+    "cases": 4,
+    "passed": 4,
+    "ok": true,
+    "detail": {
+      "boundary": true,
+      "out_of_order_kept": true,
+      "sliding_overlap": true,
+      "single_value_p95": true
+    }
+  }
+}
